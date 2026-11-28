@@ -1,7 +1,13 @@
 Table movementData;
 
+// Store all activity objects for interactivity 
+ArrayList<MovementActivity>activities = new ArrayList<MovementActivity>(); 
+
+// Remember the previously hovered activity 
+MovementActivity previousHovered = null; 
+
 void setup() {
-  size(900, 760);
+  size(900, 850);
   background(245);
 
   //Load the csv data
@@ -82,7 +88,13 @@ void setup() {
         nonUniversityVisualCount++;
       }
 
-
+      // Store the circle position inside the activity object 
+      currentActivity.x = x;
+      currentActivity.y = y;
+      
+      // Store the object in the ArrayList 
+      activities.add(currentActivity);
+      
       // Draw a circle for this observation using its object
       noStroke();
       currentActivity.display(x, y);
@@ -233,9 +245,69 @@ void setup() {
   noStroke();
   fill(30);
   text("5 - Very hard", 795, 649);
-
+  
   // Display observation counts in the console
   println("University observations: " + universityCount);
   println("Non-university observations: " + nonUniversityCount);
   println("Sedentary observations: " + sedentaryCount);
+  // Check how many activity objects were stored 
+  println("Activity objects stored: " + activities.size());
+}
+
+void draw() {
+  
+  // Detect when the mouse moves onto a different activity 
+  MovementActivity hoveredActivity = null;
+  
+  for (MovementActivity activity : activities) {
+    
+    if (activity.isMouseOver()) {
+      hoveredActivity = activity;
+      break;
+    }
+  }
+  
+  if (hoveredActivity != previousHovered) {
+    
+    // Clear the previous activity information 
+    noStroke();
+    fill(245);
+    rect(710, 675, 190, 125);
+    
+    // Display the newly hovered activity 
+    if (hoveredActivity != null) {
+      displayActivityInfo(hoveredActivity);
+    }
+    
+    previousHovered = hoveredActivity;
+  }
+}
+
+// Display information about the hovered activity 
+void displayActivityInfo(MovementActivity activity) {
+  
+  // Draw the information panel background 
+  noStroke();
+  fill(230);
+  rect(710, 675, 190, 125, 10);
+  
+  // Align the information to the left
+  textAlign(LEFT);
+  fill(30);
+  
+  // Panel heading 
+  textSize(11);
+  text("Activity Details", 720, 690);
+  
+  // Activity name 
+  textSize(16);
+  text(activity.activity, 720, 715); 
+  
+  // Activity details
+  textSize(12);
+  text("Category: " + activity.category, 720, 737);
+  text("Duration: " + activity.duration + " min", 720, 754);
+  text("Effort: " + activity.effort + "/5", 720, 771);
+  text("Day type: " + activity.dayType, 720, 788); 
+  
 }

@@ -6,6 +6,10 @@ class MovementActivity {
   int duration;
   int effort;
   String dayType;
+  
+  // Position of the activity circle 
+  float x;
+  float y;
 
   // Initialise an activity object
   MovementActivity(String a, String c, int d, int e, String t) {
@@ -53,6 +57,15 @@ class MovementActivity {
      
     ellipse(x, y, circleSize, circleSize);
   }
+  
+    // Check whether the mouse is inside this activity circle 
+    boolean isMouseOver() {
+      
+      float distance = dist(mouseX, mouseY, x, y);
+      float radius = getCircleSize() / 2.0;
+      
+      return distance <= radius;
+    }
   
   // Set the colour based on activity category 
   void setCategoryColour() {
