@@ -189,6 +189,11 @@ void displayStaticElements() {
   fill(90);
   text("Exploring my daily physical activites, time and effort", 40, 90);
   
+  // Keyboard interaction instruction 
+  textSize(11);
+  fill(110);
+  text("Press SPACE to replay the animation ", 40, 110);
+  
   // Day type headings
   fill(30);
   textSize(18);
@@ -237,7 +242,7 @@ void displayStaticElements() {
   fill(30);
   text("Recovery", 785, 254);
   
-    // Duration legend heading
+  // Duration legend heading
   fill(30);
   textSize(16);
   text("Activity Duration", 760, 300);
@@ -317,4 +322,16 @@ void displayStaticElements() {
   noStroke();
   fill(30);
   text("5 - Very hard", 795, 649);
+}
+
+// Replay the animation when the Space bar is pressed
+void keyPressed() {
+  
+  if (key == ' ') {
+    
+    // Reset every activity to a new scattered position 
+    for (MovementActivity activity : activities) {
+      activity.resetPosition();
+    }
+  }
 }
