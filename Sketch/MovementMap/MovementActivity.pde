@@ -28,26 +28,26 @@ class MovementActivity {
     effort = e;
     dayType = t;
     
-    // Give each circle a random starting position 
-    startX = random(40, 650);
-    startY = random(180, 950);
-    
-    // Initially place the circle at its starting postion 
-    currentX = startX;
-    currentY= startY; 
+    // Set the circle's initial scattered position 
+    resetPosition();
   }
 
 
     // Gradually move the circle towards its grid position
     void updatePosition() {
-      currentX = currentX + (x - currentX) * 0.05;
-      currentY = currentY + (y - currentY) * 0.05;
+      currentX = currentX + (x - currentX) * 0.03;
+      currentY = currentY + (y - currentY) * 0.03;
     } // Each circle move 5% towards its final position 
     
     // Reset the circle to a new random starting position 
     void resetPosition() {
       startX = random(40, 650);
-      startY = random(180, 950);
+      
+      if (dayType.equals("university")) {
+        startY = random(180, 380);
+      } else if (dayType.equals("non university")) {
+        startY = random(540, 850);
+      }
       
       currentX = startX;
       currentY = startY;
