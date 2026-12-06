@@ -10,6 +10,14 @@ class MovementActivity {
   // Position of the activity circle 
   float x;
   float y;
+  
+  // Starting positon of the circle 
+  float startX;
+  float startY;
+  
+  // Current position of the circle during animation 
+  float currentX;
+  float currentY;
 
   // Initialise an activity object
   MovementActivity(String a, String c, int d, int e, String t) {
@@ -19,8 +27,32 @@ class MovementActivity {
     duration = d;
     effort = e;
     dayType = t;
+    
+    // Give each circle a random starting position 
+    startX = random(40, 650);
+    startY = random(180, 950);
+    
+    // Initially place the circle at its starting postion 
+    currentX = startX;
+    currentY= startY; 
   }
 
+
+    // Gradually move the circle towards its grid position
+    void updatePosition() {
+      currentX = currentX + (x - currentX) * 0.05;
+      currentY = currentY + (y - currentY) * 0.05;
+    } // Each circle move 5% towards its final position 
+    
+    // Reset the circle to a new random starting position 
+    void resetPosition() {
+      startX = random(40, 650);
+      startY = random(180, 950);
+      
+      currentX = startX;
+      currentY = startY;
+    } 
+    
   // Calculate circle size based on activity duration
   int getCircleSize() {
 
@@ -58,10 +90,15 @@ class MovementActivity {
     ellipse(x, y, circleSize, circleSize);
   }
   
+  // Display the circle at its current animated position
+  void displayAnimated() {
+    display(currentX, currentY);
+  }
+  
     // Check whether the mouse is inside this activity circle 
     boolean isMouseOver() {
       
-      float distance = dist(mouseX, mouseY, x, y);
+      float distance = dist(mouseX, mouseY, currentX, currentY);
       float radius = getCircleSize() / 2.0;
       
       return distance <= radius;
