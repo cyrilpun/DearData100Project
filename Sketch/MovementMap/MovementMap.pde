@@ -7,7 +7,7 @@ ArrayList<MovementActivity>activities = new ArrayList<MovementActivity>();
 MovementActivity previousHovered = null; 
 
 void setup() {
-  size(900, 850);
+  size(900, 1100);
   background(245);
 
   //Load the csv data
@@ -70,20 +70,20 @@ void setup() {
       float y = 0;
 
       if (dayType.equals("university")) {
-        column = universityVisualCount % 10;
-        rowNumber = universityVisualCount / 10;
+        column = universityVisualCount % 13;
+        rowNumber = universityVisualCount / 13;
 
-        x = 40 + column * 55;
+        x = 40 + column * 50;
         y = 180 + rowNumber * 55;
 
         universityVisualCount++;
       } else if (dayType.equals("non university")) {
-        column = nonUniversityVisualCount % 10;
-        rowNumber = nonUniversityVisualCount / 10;
+        column = nonUniversityVisualCount % 13;
+        rowNumber = nonUniversityVisualCount / 13;
 
-        x = 40 + column * 55;
-        int universityRows = (universityCount + 9) / 10;
-        y = 180 + universityRows * 55 + 100 + rowNumber * 55;
+        x = 40 + column * 50;
+        int universityRows = (universityCount + 12) / 13;
+        y = 180 + universityRows * 55 + 40 + rowNumber * 55;
 
         nonUniversityVisualCount++;
       }
@@ -123,10 +123,12 @@ void setup() {
   fill(30);
   textSize(18);
   text("University Days", 40, 140);
-  int universityRows = (universityCount + 9) / 10;
-  float nonUniversityStartY = 180 + universityRows * 55 + 100;
-
-  text("Non-University Days", 40, nonUniversityStartY - 40);
+  
+  // Calculate where the non-university section begins
+  int universityRows = (universityCount + 12) / 13;
+  float nonUniversityStartY = 180 + universityRows * 55 + 40;
+  // Display heading above the first row of circles 
+  text("Non-University Days", 40, nonUniversityStartY - 30);
 
   // Activity category legend heading
   noStroke();

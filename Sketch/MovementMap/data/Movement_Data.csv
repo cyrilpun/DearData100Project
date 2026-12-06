@@ -25,7 +25,7 @@
 24,7,19/10/2026,18:30,Studying,Sedentary,25,0,university 
 25,8,20/10/2026,08:30,Walking ,Commute,15,2,university 
 26,8,20/10/2026,12:20,Studying,Sedentary,85,0,university 
-27,8,20/10/2026,14:00,Walking ,Commute,20,0,university 
+27,8,20/10/2026,14:00,Walking ,Commute,20,1,university 
 28,8,20/10/2026,15:40,Bodyweight training,Gym,50,4,university 
 29,9,21/10/2026,10:30,Mobility,Recovery,15,3,non university
 30,9,21/10/2026,16:00,Running,Cardio,25,3,non university
@@ -81,3 +81,42 @@
 80,29,10/11/2026,10:20,Running,Cardio,30,3,non university
 81,29,10/11/2026,17:30,Bodyweight training,Gym,30,3,non university
 82,29,10/11/2026,18:00,Mobility,Recovery,10,2,non university
+83,30,11/11/2026,08:40,Running,Cardio,50,4,non university
+84,30,11/11/2026,10:30,Stretching,Recovery,15,2,non university
+85,31,12/11/2026,09:20,Mobility,Recovery,20,2,non university
+86,31,12/11/2026,14:50,Walking,Commute,30,2,non university
+87,32,13/11/2026,12:20,Bodyweight training,Gym,50,3,non university
+88,32,13/11/2026,17:10,Mobility,Recovery,15,2,non university
+89,33,14/11/2026,09:30,Football,Sports,150,5,non university
+90,33,14/11/2026,16:30,Stretching,Recovery,20,2,non university
+91,34,15/11/2026,10:00,Foam Rolling,Recovery,10,1,non university
+92,34,15/11/2026,13:20,Walking,Commute,20,1,non university
+93,35,16/11/2026,08:30,Walking,Commute,20,2,university 
+94,35,16/11/2026,11:30,Walking,Commute,10,1,university
+95,35,16/11/2026,16:40,Walking,Commute,20,2,university
+96,36,17/11/2026,08:50,Walking,Commute,20,2,university 
+97,36,17/11/2026,12:50,Walking ,Commute,20,2,university
+98,37,18/11/2026,12:30,Strength training ,Gym,60,4,non university
+99,38,18/11/2026,14:00,Stretching,Recovery,10,2,non university
+100,39,19/11/2026,15:00,Walking ,Commute,40,3,university
+101,39,19/11/2026,16:00,Badmintion,Sports,60,3,university
+102,39,19/11/2026,18:20,Walking ,Commute,30,3,university
+103,40,20/11/2026,08:40,Walking,Commute,20,2,university
+104,40,20/11/2026,12:30,Walking ,Commute,60,2,university
+105,40,20/11/2026,16:00,Walking,Commute,20,2,university 
+106,41,21/11/2026,11:20,Bodyweight training,Gym,40,4,non university
+107,41,21/11/2026,16:20,Mobility,Recovery,20,3,non university
+108,42,22/11/2026,09:00,Running,Cardio,60,4,non university
+109,42,22/11/2026,10:20,Stretching,Recovery,10,2,non university
+110,43,23/11/2026,08:30,Walking,Commute,20,2,university
+111,43,23/11/2026,14:00,Walking,Commute,30,2,university
+112,43,23/11/2026,16:00,Walking,Commute,20,2,university
+113,44,24/11/2026,08:30,Walking,Commute,20,2,university
+114,44,24/11/2026,12:00,Walking,Commute,20,2,university
+115,44,24/11/2026,15:20,Strength training ,Gym,50,4,university
+116,44,24/11/2026,17:50,Mobility,Recovery,10,2,university
+117,45,25/11/2026,15:40,Walking,Commute,20,2,non university
+118,45,25/11/2026,19:30,Football,Sports,120,5,non university
+119,45,25/11/2026,22:40,Foam Rolling,Recovery,10,2,non university
+120,46,26/11/2026,10:00,Mobility,Recovery,20,2,university
+121,46,26/11/2026,16:30,Stretching,Recovery,10,1,university
