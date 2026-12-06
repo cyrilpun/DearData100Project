@@ -37,7 +37,7 @@ class MovementActivity {
     void updatePosition() {
       currentX = currentX + (x - currentX) * 0.03;
       currentY = currentY + (y - currentY) * 0.03;
-    } // Each circle move 5% towards its final position 
+    } // Move each circle 3% of the remaining distance towards its grid position 
     
     // Reset the circle to a new random starting position 
     void resetPosition() {

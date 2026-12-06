@@ -10,7 +10,7 @@ void setup() {
 
   //Load the csv data
   movementData = loadTable("Movement_Data.csv", "header");
-
+  // Check numnber of observations and columns from the console 
   println("Number of observations: " + movementData.getRowCount());
   println("Number of columns: " + movementData.getColumnCount());
 
@@ -42,7 +42,7 @@ void setup() {
     }
   }
 
-  // Draw the observations
+  // Create activity objects and calculate grid positions 
   for (int i =0; i < movementData.getRowCount(); i++) {
 
     // Get the current row
@@ -55,8 +55,9 @@ void setup() {
     int effort = row.getInt("Effort");
     String dayType = row.getString("Type").trim();
 
-    //Only process non-sedentary observations
-    if (!category.equals("Sedentary")) {
+    //Only process non-sedentary observations with a valid day type 
+    if (!category.equals("Sedentary") && 
+    (dayType.equals("university") || dayType.equals("non university"))) {
 
       // Create an activity object using CSV values
       MovementActivity currentActivity = new MovementActivity(activity, category, duration, effort, dayType);
@@ -92,13 +93,6 @@ void setup() {
       
       // Store the object in the ArrayList 
       activities.add(currentActivity);
-      
-      //Print the observation in the console
-      println("First activity: " + activity);
-      println("Category: " + category);
-      println("Duration: " + duration + " minutes");
-      println("Effort: " + effort);
-      println("Day type: " + dayType);
     }
   }
 
@@ -124,7 +118,7 @@ void draw() {
     activity.displayAnimated();
   }
   
-  // Detect when the mouse moves onto a different activity 
+  // Check which activity the mouse is currently hovering over  
   MovementActivity hoveredActivity = null;
   
   for (MovementActivity activity : activities) {
@@ -179,7 +173,7 @@ void displayStaticElements() {
   // Project subtitle
   textSize(14);
   fill(90);
-  text("Exploring my daily physical activites, time and effort", 40, 90);
+  text("Exploring my daily physical activities, time and effort", 40, 90);
   
   // Keyboard interaction instruction 
   textSize(11);
