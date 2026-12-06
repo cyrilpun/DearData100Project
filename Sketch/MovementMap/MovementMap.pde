@@ -2,9 +2,6 @@ Table movementData;
 
 // Store all activity objects for interactivity 
 ArrayList<MovementActivity>activities = new ArrayList<MovementActivity>(); 
-
-// Remember the previously hovered activity 
-MovementActivity previousHovered = null; 
 int universityCount = 0; // Number of university observations 
 
 void setup() {
@@ -96,11 +93,6 @@ void setup() {
       // Store the object in the ArrayList 
       activities.add(currentActivity);
       
-      // Draw a circle for this observation using its object
-      noStroke();
-      currentActivity.display(x, y);
-
-
       //Print the observation in the console
       println("First activity: " + activity);
       println("Category: " + category);
@@ -142,7 +134,7 @@ void draw() {
     }
   }
      
-    // Display the newly hovered activity 
+    // Display the newly hovered activity while hovering 
     if (hoveredActivity != null) {
       displayActivityInfo(hoveredActivity);
     }
