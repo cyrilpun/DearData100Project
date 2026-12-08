@@ -86,7 +86,7 @@ class MovementActivity {
     // Set outline thickness based on effort 
      stroke(40);
      strokeWeight(getOutlineWeight());
-     
+     // Draw the cirle using its position and diameter 
     ellipse(x, y, circleSize, circleSize);
   }
   
@@ -97,11 +97,11 @@ class MovementActivity {
   
     // Check whether the mouse is inside this activity circle 
     boolean isMouseOver() {
-      
+      // Calculate distance between mouse pointer and the cirle's current centre
       float distance = dist(mouseX, mouseY, currentX, currentY);
-      float radius = getCircleSize() / 2.0;
+      float radius = getCircleSize() / 2.0; // Calculate the radius 
       
-      return distance <= radius;
+      return distance <= radius; // If true, mouse is inside the circle
     }
   
   // Set the colour based on activity category 

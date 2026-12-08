@@ -10,7 +10,7 @@ void setup() {
 
   //Load the csv data
   movementData = loadTable("Movement_Data.csv", "header");
-  // Check numnber of observations and columns from the console 
+  // Check number of observations and columns from the console 
   println("Number of observations: " + movementData.getRowCount());
   println("Number of columns: " + movementData.getColumnCount());
 
@@ -30,7 +30,7 @@ void setup() {
 
     //Read information from that row
     String category = row.getString("Category");
-    String dayType = row.getString("Type").trim();
+    String dayType = row.getString("Type").trim(); // Remove trailing space 
 
     // Count observations by category and day type
     if (category.equals("Sedentary")) {
@@ -120,17 +120,17 @@ void draw() {
   
   // Check which activity the mouse is currently hovering over  
   MovementActivity hoveredActivity = null;
-  
+  // Loop through activity objects
   for (MovementActivity activity : activities) {
     if (activity.isMouseOver()) {
       hoveredActivity = activity;
-      break;
+      break; // Stop searching if activity has been found 
     }
   }
      
     // Display the newly hovered activity while hovering 
     if (hoveredActivity != null) {
-      displayActivityInfo(hoveredActivity);
+      displayActivityInfo(hoveredActivity); // Display its contents 
     }
 }
 
@@ -138,8 +138,9 @@ void draw() {
 void displayActivityInfo(MovementActivity activity) {
   
   // Draw the information panel background 
-  noStroke();
-  fill(230);
+  stroke(220, 80, 80); // Draw a light panel with a red border 
+  strokeWeight(2);
+  fill(255, 247, 240);
   rect(710, 675, 190, 125, 10);
   
   // Align the information to the left
@@ -147,8 +148,11 @@ void displayActivityInfo(MovementActivity activity) {
   fill(30);
   
   // Panel heading 
+  fill(190, 55, 55); // Highlight the panel heading in red 
   textSize(11);
   text("Activity Details", 720, 690);
+  // Restore the dark colour for the remaining details
+  fill(30); 
   
   // Activity name 
   textSize(16);
@@ -176,8 +180,8 @@ void displayStaticElements() {
   text("Exploring my daily physical activities, time and effort", 40, 90);
   
   // Keyboard interaction instruction 
-  textSize(11);
-  fill(110);
+  textSize(12);
+  fill(190, 55, 55); // Highlight the keyboard interaction instruction
   text("Press SPACE to replay the animation ", 40, 110);
   
   // Day type headings
@@ -317,7 +321,7 @@ void keyPressed() {
     
     // Reset every activity to a new scattered position 
     for (MovementActivity activity : activities) {
-      activity.resetPosition();
+      activity.resetPosition(); // Assign new random starting positions 
     }
   }
 }
