@@ -43,4 +43,4 @@ When the sketch runs, the circles will move from scattered positions into their 
 
 Pressing SPACE will replay the animation. 
 
-Moving the mouse over a circle whole display the details of that activity, including its name, category, duration, effort and day type. 
+Moving the mouse over a circle will display an information panel showing the contents and the details of that activity, including its name, category, duration, effort and day type. 
