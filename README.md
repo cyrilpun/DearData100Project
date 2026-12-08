@@ -44,3 +44,10 @@ When the sketch runs, the circles will move from scattered positions into their 
 Pressing SPACE will replay the animation. 
 
 Moving the mouse over a circle will display an information panel showing the contents and the details of that activity, including its name, category, duration, effort and day type. 
+
+How to run it and what to do?
+
+1. Open the MovementMap sketch in Processing. 
+2. Ensure Movment_Data.csv file is inside the sketch's data folder. 
+3. Click Run 
+4. Press SPACE to replay the animation or hover over the circles to inspect individual observations. 
